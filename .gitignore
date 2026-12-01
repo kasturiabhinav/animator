@@ -1,0 +1,7 @@
+build/
+.DS_Store
+.provenance/
+.provenance-manifest
+.server_logs/
+.vscode/
+*.zip

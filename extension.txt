@@ -1,0 +1,18 @@
+My extension turns Animator into a small colored-geometry studio. Programs can
+still return ordinary Line paths, but they can also construct Circle shapes,
+Quadratic curves (with start, control, and end points), and regular Polygon
+shapes with a configurable center, radius, side count, and rotation. A
+composable Color(shape, palette_index) wrapper applies one of ten curated,
+high-contrast colors to any existing or new shape, and nested Color wrappers
+behave predictably: the outermost color wins. Palette indices wrap, so computed
+or slider-derived values are always safe, including negative integers.
+
+The renderer converts each geometric shape into a smooth polyline while keeping
+the original Path timing and thickness semantics. Circles and quadratic curves
+therefore reveal progressively instead of appearing all at once, and polygons
+trace every edge before closing. Invalid radii and polygon side counts produce
+clear drawing errors rather than browser failures. The built-in reference panel
+documents every constructor and the complete palette, while a new “orbit_garden”
+example demonstrates layered circles, curves, polygons, animation timing, color,
+recursion, and the shape slider in one editable drawing. Existing saved drawings
+and all original examples remain compatible.
